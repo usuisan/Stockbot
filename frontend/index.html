@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Bot Dashboard</title>
+    <meta name="description" content="Real-time RELIANCE.NS trading bot dashboard with multi-timeframe charts and signal alerts">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>TradeBot Pro</h1>
+            </div>
+            <div class="status-indicator">
+                <span class="pulse"></span>
+                <span id="connection-status">Connecting...</span>
+            </div>
+        </header>
+
+        <main class="content">
+            <aside class="sidebar">
+                <div class="card ticker-list-card">
+                    <h3>Nifty 50 Market</h3>
+                    <div class="search-bar">
+                        <input type="text" id="ticker-search" placeholder="Search local saved tickers...">
+                    </div>
+                    
+                    <div class="global-search-container" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                        <h4 style="margin-bottom: 8px; font-size: 0.9em; color: #94a3b8;">Global Symbol Search</h4>
+                        <div class="search-bar" style="display: flex; gap: 8px;">
+                            <input type="text" id="global-search-input" placeholder="e.g. BTC, Apple..." style="flex: 1; padding: 0.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; color: #f8fafc;">
+                            <button id="global-search-btn" style="padding: 0.5rem 1rem; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer;">Search</button>
+                        </div>
+                        <ul id="global-search-results" class="ticker-list" style="margin-top: 8px; max-height: 200px; overflow-y: auto;">
+                            <!-- Search results populated here -->
+                        </ul>
+                    </div>
+                    <ul class="ticker-list" id="ticker-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <div class="card bot-status">
+                    <h3>Bot Configuration</h3>
+                    <ul class="config-list">
+                        <li><span>Strategy:</span> <strong id="strategy-label">Loading...</strong></li>
+                        <li>
+                            <span>Timeframe:</span>
+                            <select id="timeframe-selector" class="tf-select">
+                                <option value="5m" selected>5m</option>
+                                <option value="15m">15m</option>
+                                <option value="1h">1h</option>
+                                <option value="4h">4h</option>
+                                <option value="1d">1d</option>
+                                <option value="1w">1w</option>
+                            </select>
+                        </li>
+                        <li><span>Market:</span> <strong>NSE (Yahoo Finance)</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card indicator-card">
+                    <h3>Indicators</h3>
+                    <div class="indicator-toggle"><label><input type="checkbox" id="toggle-ema7" checked> EMA 7</label></div>
+                    <div class="indicator-toggle"><label><input type="checkbox" id="toggle-ema25" checked> EMA 25</label></div>
+                    <div class="indicator-toggle"><label><input type="checkbox" id="toggle-ema99" checked> EMA 99</label></div>
+                    <div class="indicator-toggle"><label><input type="checkbox" id="toggle-ema200" checked> EMA 200</label></div>
+                </div>
+
+                <div class="card missing-data-card">
+                    <h3>Missing Data</h3>
+                    <div class="missing-data-note">Only 5m/15m/1h/4h are auto-refreshed. You can manually refresh missing candles below.</div>
+                    <ul class="missing-data-list" id="missing-data-list">
+                        <li class="empty-state">No missing data detected yet.</li>
+                    </ul>
+                </div>
+
+                <div class="card recent-signals">
+                    <h3>Recent Signals</h3>
+                    <ul class="signal-list" id="signal-list">
+                        <li class="empty-state">Waiting for signals...</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="chart-section">
+                <div class="active-asset-header">
+                    <h2 id="active-ticker-name">RELIANCE.NS</h2>
+                    <div class="price-display">
+                        <span class="current-price" id="current-price">Loading...</span>
+                        <span class="price-change" id="price-change">--</span>
+                    </div>
+                </div>
+                <div class="card chart-container">
+                    <div id="tv-chart"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- TradingView Lightweight Charts v4 -->
+    <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
